@@ -6,7 +6,7 @@ This is a Raspberry Pi vintage-radio controller written in Python. `module/` con
 
 ## Build, Test, and Development Commands
 
-There is no build configuration, dependency manifest, or automated test command in this repository. The root `run` file is currently a stub, not an application launcher. Run a specific Python module or experiment directly on a Raspberry Pi, for example:
+There is no build configuration, dependency manifest, or automated test command in this repository. The root `run` file is currently a stub, not an application launcher. For remote development, see `docs/remote-development.md` and use `tools/pi-dev.ps1` to deploy any source directory, run commands with captured logs, open an SSH shell, or forward a debugger port. Run a specific Python module or experiment directly on a Raspberry Pi, for example:
 
 ```sh
 python3 module/initial.py
