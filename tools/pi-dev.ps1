@@ -77,9 +77,13 @@ switch ($Action) {
                 '--exclude=.git', '--exclude=.venv', '--exclude=venv',
                 '--exclude=__pycache__', '--exclude=.pytest_cache', '--exclude=.mypy_cache',
                 '--exclude=.vscode', '--exclude=node_modules', '--exclude=.env', '--exclude=.env.*',
-                '--exclude=*.pyc', '--exclude=novasinfos*',
-                '-C', $resolvedSource, '.'
+                '--exclude=*.pyc', '--exclude=novasinfos*'
             )
+            $repositoryRoot = (Resolve-Path -LiteralPath (Split-Path -Parent $PSScriptRoot)).Path
+            if ([string]::Equals($resolvedSource.TrimEnd('\'), $repositoryRoot.TrimEnd('\'), [StringComparison]::OrdinalIgnoreCase)) {
+                $tarArgs += '--exclude=history'
+            }
+            $tarArgs += @('-C', $resolvedSource, '.')
             & tar @tarArgs
             if ($LASTEXITCODE -ne 0) { throw "tar failed with exit code $LASTEXITCODE" }
 
