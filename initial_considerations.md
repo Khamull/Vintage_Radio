@@ -72,9 +72,9 @@ The Pi Zero and Pi 5 can share the user experience and software concepts without
 
 ## Review of the current repository
 
-The project already contains useful experiments with GPIO, rotary encoders, display, and playback. `module/Controll.py` brings together many control actions; `module/AudioPlayer.py` separates some audio operations; `module/MainDisplay.py` points toward multiple screens; and `module/RotaryDigest.py` suggests a layer for translating physical gestures into more abstract events.
+The legacy archive contains useful experiments with GPIO, rotary encoders, display, and playback. `history/legacy/module/Controll.py` brings together many control actions; `history/legacy/module/AudioPlayer.py` separates some audio operations; `history/legacy/module/MainDisplay.py` points toward multiple screens; and `history/legacy/module/RotaryDigest.py` suggests a layer for translating physical gestures into more abstract events.
 
-The main limitation is that these elements do not yet form a cohesive product. Global state in `module/config.py`, callbacks that mix input with audio actions, numeric source/mode values, and old experiments mixed with the main path make changes risky. The valuable direction to preserve is separating knob events, application state, player logic, and rendering. The desktop preview should use the same screen model as the hardware instead of a separate visual implementation.
+The main limitation is that these elements do not yet form a cohesive product. Global state in `history/legacy/module/config.py`, callbacks that mix input with audio actions, numeric source/mode values, and old experiments mixed with the main path make changes risky. The valuable direction to preserve is separating knob events, application state, player logic, and rendering. The desktop preview should use the same screen model as the hardware instead of a separate visual implementation.
 
 ## Screens and navigation declared in JSON
 
@@ -119,7 +119,7 @@ The preview should not be a separate visual copy. The application should render 
 
 ## Current reference hardware: Raspberry Pi 3B and green OLED
 
-The first reference platform is a Raspberry Pi 3B with the green OLED shown in the project images. Existing display code uses Luma.OLED with an SSD1309 controller, SPI interface, and 128 × 64 pixel coordinates (`Display_Control/DisplayTemplate.py` and `DevTests/SSD1309TestI.py`). This should be recorded as the known prototype configuration, not as a requirement for every future radio: similar OLED modules can use a different controller, interface, or orientation.
+The first reference platform is a Raspberry Pi 3B with the green OLED shown in the project images. Existing display code uses Luma.OLED with an SSD1309 controller, SPI interface, and 128 × 64 pixel coordinates (`history/legacy/Display_Control/DisplayTemplate.py` and `history/legacy/DevTests/SSD1309TestI.py`). The Pi now exposes SPI device nodes, but the physical OLED still needs a display probe and visual confirmation. This should be recorded as the known prototype configuration, not as a requirement for every future radio: similar OLED modules can use a different controller, interface, or orientation. See `docs/development-environment/hardware-inventory.md` for the latest observed hardware state.
 
 For the first UI experience, optimize for the 128 × 64 monochrome display: contrast, readability, bitmap/pixel fonts, icon composition, and simple transitions. The content is small enough to redraw complete frames; however, information screens do not need to redraw without a reason. Each screen should declare an update cadence or policy, such as `on_change`, once per second, or a temporary animation. The desktop preview should use the same logical dimensions and enlarge the image by integer multiples to preserve the pixels.
 
@@ -151,7 +151,7 @@ Set the minimum behavior: startup, status indication, playback source, volume/tr
 
 ### 2. Establish the remote development workflow
 
-Set up network deployment, service execution, remote logs, and application health reporting. Validate sending a version, observing the result on the Raspberry Pi, and returning to a known version if needed. This is a development priority.
+Use the established network deployment, remote logs, and debugger workflow while designing application health reporting and rollback. Validate each new version on the Raspberry Pi and keep a known-good version available. See `docs/development-environment/remote-debugging.md` for the current workflow.
 
 ### 3. Separate events, screens, and data
 

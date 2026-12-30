@@ -5,6 +5,7 @@ A Raspberry Pi project exploring a vintage-style car radio with modern media con
 ## Start Here
 
 - [Project direction and initial considerations](initial_considerations.md)
+- [Initial system design proposal](docs/architecture/initial-system-design.md)
 - [Current Raspberry Pi hardware inventory](docs/development-environment/hardware-inventory.md)
 - [Remote deploy and debug workflow](docs/development-environment/remote-debugging.md)
 - [Archived legacy project](history/README.md)

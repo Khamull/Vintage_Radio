@@ -6,7 +6,7 @@ This repository is preparing a new Raspberry Pi vintage-radio application. The e
 
 ## Development Environment
 
-Use the remote workflow in `docs/development-environment/remote-debugging.md` for deploy, run, logs, tmux sessions, Python attach debugging, and SSH tunnels. `docs/development-environment/hardware-inventory.md` records the Pi hardware snapshot and what could not be verified remotely. Project direction is in `initial_considerations.md`. The PowerShell helper is `tools/pi-dev.ps1`; deploys skip local secrets and generated files.
+Use the remote workflow in `docs/development-environment/remote-debugging.md` for deploy, run, logs, tmux sessions, Python attach debugging, and SSH tunnels. `docs/development-environment/hardware-inventory.md` records the Pi hardware snapshot and what could not be verified remotely. The proposed new runtime boundaries are in `docs/architecture/initial-system-design.md`; project direction is in `initial_considerations.md`. The PowerShell helper is `tools/pi-dev.ps1`; deploys skip local secrets and generated files.
 
 ## Coding and Configuration
 
